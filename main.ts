@@ -1,4 +1,4 @@
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const fortune =
@@ -9,4 +9,5 @@ if (!outDir) {
   throw new Error("MAKEFUN_OUTPUT_DIR is not set");
 }
 
+mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), fortune, "utf8");
